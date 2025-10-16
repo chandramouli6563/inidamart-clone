@@ -62,7 +62,11 @@ export default function ProfileScreen() {
             <TouchableOpacity
               key={index}
               style={styles.menuItem}
-              onPress={() => {/* router.push(item.route) */}}
+              onPress={() => {
+                if (item.route === '/orders' || item.route === '/wishlist') {
+                  router.push(item.route as any);
+                }
+              }}
             >
               <View style={styles.menuItemLeft}>
                 <Ionicons name={item.icon as any} size={24} color="#666" />
