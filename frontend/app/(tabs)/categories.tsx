@@ -1,22 +1,43 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { api } from '../../utils/api';
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+}
 
 export default function CategoriesScreen() {
   const router = useRouter();
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const categories = [
-    { id: '1', name: 'Electronics', icon: 'laptop-outline', color: '#4A90E2' },
-    { id: '2', name: 'Fashion', icon: 'shirt-outline', color: '#E94B3C' },
-    { id: '3', name: 'Home & Kitchen', icon: 'home-outline', color: '#50C878' },
-    { id: '4', name: 'Automotive', icon: 'car-outline', color: '#FF6B35' },
-    { id: '5', name: 'Industrial', icon: 'construct-outline', color: '#9B59B6' },
-    { id: '6', name: 'Agriculture', icon: 'leaf-outline', color: '#2ECC71' },
-    { id: '7', name: 'Healthcare', icon: 'medical-outline', color: '#E74C3C' },
-    { id: '8', name: 'Sports', icon: 'football-outline', color: '#3498DB' },
-  ];
+  const categoryIcons: { [key: string]: { icon: string; color: string } } = {
+    'electronics': { icon: 'laptop-outline', color: '#4A90E2' },
+    'fashion': { icon: 'shirt-outline', color: '#E94B3C' },
+    'home-kitchen': { icon: 'home-outline', color: '#50C878' },
+    'automotive': { icon: 'car-outline', color: '#FF6B35' },
+    'industrial': { icon: 'construct-outline', color: '#9B59B6' },
+  };
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const fetchCategories = async () => {
+    try {
+      const response = await api.get('/categories');
+      setCategories(response.data);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
