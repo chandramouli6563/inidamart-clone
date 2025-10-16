@@ -45,7 +45,7 @@ def decode_token(token: str) -> dict:
             detail="Could not validate credentials"
         )
 
-async def get_current_user(credentials: HTTPAuthCredential = Depends(security)):
+async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
     token = credentials.credentials
     payload = decode_token(token)
     user_id = payload.get("sub")
