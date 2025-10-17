@@ -425,6 +425,12 @@ class APITester:
         
         print()
         
+        # Banner Tests
+        print("🎯 BANNER TESTS")
+        print("-" * 30)
+        self.test_banners()
+        print()
+        
         # Category Tests
         print("📂 CATEGORY TESTS")
         print("-" * 30)
