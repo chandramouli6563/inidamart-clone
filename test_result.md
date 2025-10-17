@@ -107,15 +107,18 @@ user_problem_statement: "Build a full-stack IndiaMART-style mobile application w
 backend:
   - task: "Banner Model and API"
     implemented: true
-    working: "NA"
+    working: true
     file: "backend/models.py, backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "✅ Added Banner model with fields for title, subtitle, image, link_type, and ordering. Created GET /api/banners endpoint to fetch active banners sorted by order. Database seeded with 3 professional B2B marketplace banners."
+        - working: true
+          agent: "testing"
+          comment: "✅ Banner API test PASSED - GET /api/banners returns 3 active banners correctly sorted by order (0,1,2). All required fields present: id, title, subtitle, image, link_type, is_active, order. Image URLs properly formatted. Category-linked banners have valid link_id. All validations successful."
 
   - task: "Database Seeding with Banners"
     implemented: true
