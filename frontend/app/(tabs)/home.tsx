@@ -246,6 +246,56 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
+        {/* Banner Carousel */}
+        {banners.length > 0 && (
+          <View style={styles.bannerContainer}>
+            <FlatList
+              ref={bannerScrollRef}
+              data={banners}
+              renderItem={renderBanner}
+              keyExtractor={(item) => item.id}
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              onMomentumScrollEnd={(event) => {
+                const index = Math.round(event.nativeEvent.contentOffset.x / width);
+                setActiveBannerIndex(index);
+              }}
+            />
+            <View style={styles.bannerDots}>
+              {banners.map((_, index) => (
+                <View
+                  key={index}
+                  style={[
+                    styles.dot,
+                    index === activeBannerIndex && styles.activeDot,
+                  ]}
+                />
+              ))}
+            </View>
+          </View>
+        )}
+
+        {/* Categories Section */}
+        {categories.length > 0 && (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Shop by Category</Text>
+              <TouchableOpacity onPress={() => router.push('/(tabs)/categories')}>
+                <Text style={styles.seeAll}>See All</Text>
+              </TouchableOpacity>
+            </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.categoriesScroll}
+              contentContainerStyle={styles.categoriesContainer}
+            >
+              {categories.slice(0, 6).map((category, index) => renderCategory(category, index))}
+            </ScrollView>
+          </>
+        )}
+
         {user?.role === 'seller' && (
           <TouchableOpacity
             style={styles.addProductBanner}
