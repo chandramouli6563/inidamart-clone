@@ -3,7 +3,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
 import os
 from pathlib import Path
-from models import User, Category, Product, UserRole
+from models import User, Category, Product, UserRole, Banner
 from auth import get_password_hash
 import uuid
 
