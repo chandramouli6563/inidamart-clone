@@ -291,4 +291,4 @@ test_plan:
 
 agent_communication:
     - agent: "testing"
-      message: "Comprehensive backend API testing completed successfully. All 13 test cases passed with 100% success rate. Backend URL https://dc0d1679-31ba-4b61-8b36-673171c9aea0.preview.emergentagent.com/api is fully functional. Authentication, products, categories, wishlist, cart, and orders APIs all working correctly. Ready for production use."
+      message: "Comprehensive backend API testing completed successfully. All 13 test cases passed with 100% success rate. Backend URL https://indiamart-clone-4.preview.emergentagent.com/api is fully functional. Authentication, products, categories, wishlist, cart, and orders APIs all working correctly. Ready for production use."

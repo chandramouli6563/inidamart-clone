@@ -10,7 +10,7 @@ import sys
 from typing import Dict, Any, Optional
 
 # Backend URL from the review request
-BASE_URL = "https://dc0d1679-31ba-4b61-8b36-673171c9aea0.preview.emergentagent.com/api"
+BASE_URL = "https://indiamart-clone-4.preview.emergentagent.com/api"
 
 class APITester:
     def __init__(self):
