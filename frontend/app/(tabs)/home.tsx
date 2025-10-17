@@ -116,6 +116,55 @@ export default function HomeScreen() {
     }
   };
 
+  const handleBannerPress = (banner: Banner) => {
+    if (banner.link_type === 'category' && banner.link_id) {
+      const category = categories.find(c => c.id === banner.link_id);
+      if (category) {
+        router.push(`/category/${banner.link_id}?name=${encodeURIComponent(category.name)}`);
+      }
+    } else if (banner.link_type === 'product' && banner.link_id) {
+      router.push(`/product/${banner.link_id}`);
+    }
+  };
+
+  const renderBanner = ({ item }: { item: Banner }) => (
+    <TouchableOpacity
+      style={styles.bannerItem}
+      onPress={() => handleBannerPress(item)}
+      activeOpacity={0.9}
+    >
+      <Image
+        source={{ uri: item.image }}
+        style={styles.bannerImage}
+        resizeMode="cover"
+      />
+      <View style={styles.bannerOverlay}>
+        <Text style={styles.bannerTitle}>{item.title}</Text>
+        {item.subtitle && (
+          <Text style={styles.bannerSubtitle}>{item.subtitle}</Text>
+        )}
+      </View>
+    </TouchableOpacity>
+  );
+
+  const renderCategory = (category: Category, index: number) => {
+    const colors = ['#4A90E2', '#E94B3C', '#50C878', '#FF6B35', '#9B59B6'];
+    const icons = ['laptop-outline', 'shirt-outline', 'home-outline', 'car-outline', 'construct-outline'];
+    
+    return (
+      <TouchableOpacity
+        key={category.id}
+        style={styles.categoryItem}
+        onPress={() => router.push(`/category/${category.id}?name=${encodeURIComponent(category.name)}`)}
+      >
+        <View style={[styles.categoryIcon, { backgroundColor: `${colors[index % colors.length]}15` }]}>
+          <Ionicons name={icons[index % icons.length] as any} size={28} color={colors[index % colors.length]} />
+        </View>
+        <Text style={styles.categoryName} numberOfLines={2}>{category.name}</Text>
+      </TouchableOpacity>
+    );
+  };
+
   const renderProductCard = (product: Product) => (
     <TouchableOpacity
       key={product.id}
