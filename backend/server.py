@@ -14,7 +14,8 @@ from models import (
     Category, CategoryCreate, Product, ProductCreate,
     Wishlist, Cart, CartItemAdd, CartItem,
     Order, OrderCreate, Review, ReviewCreate,
-    Chat, ChatCreate, Message, UserRole
+    Chat, ChatCreate, Message, UserRole,
+    Banner, BannerCreate
 )
 from auth import (
     get_password_hash, verify_password, create_access_token, get_current_user
