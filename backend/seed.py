@@ -170,6 +170,41 @@ async def seed_data():
         await db.products.insert_one(product.dict())
     print(f"Created {len(products)} products")
     
+    # Create banners
+    print("Creating banners...")
+    banners = [
+        Banner(
+            title="Premium Electronics",
+            subtitle="Wholesale Tech Components & Devices",
+            image="https://images.unsplash.com/photo-1603732551681-2e91159b9dc2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxlbGVjdHJvbmljc3xlbnwwfHx8Ymx1ZXwxNzYwNjgzMzE1fDA&ixlib=rb-4.1.0&q=85",
+            link_type="category",
+            link_id=categories[0].id,
+            is_active=True,
+            order=0
+        ),
+        Banner(
+            title="Trusted B2B Marketplace",
+            subtitle="Connect with Verified Suppliers Nationwide",
+            image="https://images.unsplash.com/photo-1462556791646-c201b8241a94?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxidXNpbmVzc3xlbnwwfHx8Ymx1ZXwxNzYwNjgzMzExfDA&ixlib=rb-4.1.0&q=85",
+            link_type="none",
+            is_active=True,
+            order=1
+        ),
+        Banner(
+            title="Industrial Equipment",
+            subtitle="Heavy-Duty Manufacturing Solutions",
+            image="https://images.pexels.com/photos/615670/pexels-photo-615670.jpeg",
+            link_type="category",
+            link_id=categories[4].id,
+            is_active=True,
+            order=2
+        ),
+    ]
+    
+    for banner in banners:
+        await db.banners.insert_one(banner.dict())
+    print(f"Created {len(banners)} banners")
+    
     print("\n=== Seed Data Summary ===")
     print(f"Users: {await db.users.count_documents({})}")
     print(f"Categories: {await db.categories.count_documents({})}")
