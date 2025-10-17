@@ -50,17 +50,25 @@ export default function HomeScreen() {
   const { user } = useAuthStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [activeBannerIndex, setActiveBannerIndex] = useState(0);
+  const bannerScrollRef = useRef<FlatList>(null);
 
-  const fetchProducts = async () => {
+  const fetchData = async () => {
     try {
-      const response = await api.get('/products', {
-        params: { limit: 20, sort: 'created_at' },
-      });
-      setProducts(response.data);
+      const [bannersRes, categoriesRes, productsRes] = await Promise.all([
+        api.get('/banners'),
+        api.get('/categories'),
+        api.get('/products', { params: { limit: 20, sort: 'created_at' } }),
+      ]);
+      setBanners(bannersRes.data);
+      setCategories(categoriesRes.data);
+      setProducts(productsRes.data);
     } catch (error) {
-      console.error('Error fetching products:', error);
+      console.error('Error fetching data:', error);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -68,12 +76,29 @@ export default function HomeScreen() {
   };
 
   useEffect(() => {
-    fetchProducts();
+    fetchData();
   }, []);
+
+  // Auto-scroll banners
+  useEffect(() => {
+    if (banners.length > 1) {
+      const interval = setInterval(() => {
+        setActiveBannerIndex((prevIndex) => {
+          const nextIndex = (prevIndex + 1) % banners.length;
+          bannerScrollRef.current?.scrollToIndex({
+            index: nextIndex,
+            animated: true,
+          });
+          return nextIndex;
+        });
+      }, 4000);
+      return () => clearInterval(interval);
+    }
+  }, [banners.length]);
 
   const onRefresh = () => {
     setRefreshing(true);
-    fetchProducts();
+    fetchData();
   };
 
   const handleSearch = async () => {
