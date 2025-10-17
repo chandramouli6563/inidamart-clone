@@ -383,6 +383,80 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
+  bannerContainer: {
+    height: 200,
+    marginBottom: 16,
+  },
+  bannerItem: {
+    width: width,
+    height: 200,
+  },
+  bannerImage: {
+    width: '100%',
+    height: '100%',
+  },
+  bannerOverlay: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    padding: 16,
+  },
+  bannerTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  bannerSubtitle: {
+    fontSize: 14,
+    color: '#FFFFFF',
+  },
+  bannerDots: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    position: 'absolute',
+    bottom: 8,
+    left: 0,
+    right: 0,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: 'rgba(255,255,255,0.5)',
+    marginHorizontal: 4,
+  },
+  activeDot: {
+    backgroundColor: '#FFFFFF',
+    width: 24,
+  },
+  categoriesScroll: {
+    marginBottom: 16,
+  },
+  categoriesContainer: {
+    paddingHorizontal: 12,
+  },
+  categoryItem: {
+    width: 100,
+    marginHorizontal: 4,
+    alignItems: 'center',
+  },
+  categoryIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  categoryName: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#1A1A1A',
+    textAlign: 'center',
+  },
   addProductBanner: {
     flexDirection: 'row',
     alignItems: 'center',
