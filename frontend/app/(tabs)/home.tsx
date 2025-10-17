@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,16 @@ import {
   Image,
   ActivityIndicator,
   RefreshControl,
+  Dimensions,
+  FlatList,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { api } from '../../utils/api';
 import { useAuthStore } from '../../store/authStore';
+
+const { width } = Dimensions.get('window');
 
 interface Product {
   id: string;
@@ -24,6 +28,21 @@ interface Product {
   rating: number;
   moq: number;
   unit: string;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+}
+
+interface Banner {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  link_type: string;
+  link_id?: string;
 }
 
 export default function HomeScreen() {
