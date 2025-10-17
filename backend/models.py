@@ -195,6 +195,30 @@ class ChatCreate(BaseModel):
     product_id: Optional[str] = None
     initial_message: Optional[str] = None
 
+# Banner Models
+class BannerCreate(BaseModel):
+    title: str
+    subtitle: Optional[str] = None
+    image: str  # base64 encoded
+    link_type: str = "none"  # none, category, product, external
+    link_id: Optional[str] = None
+    link_url: Optional[str] = None
+    is_active: bool = True
+    order: int = 0
+
+class Banner(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    subtitle: Optional[str] = None
+    image: str
+    link_type: str
+    link_id: Optional[str] = None
+    link_url: Optional[str] = None
+    is_active: bool
+    order: int
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
 # Token Response
 class Token(BaseModel):
     access_token: str
