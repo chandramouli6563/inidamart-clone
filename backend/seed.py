@@ -209,6 +209,7 @@ async def seed_data():
     print(f"Users: {await db.users.count_documents({})}")
     print(f"Categories: {await db.categories.count_documents({})}")
     print(f"Products: {await db.products.count_documents({})}")
+    print(f"Banners: {await db.banners.count_documents({})}")
     print("\nTest Credentials:")
     print("Buyer - Email: buyer@test.com, Password: password123")
     print("Seller - Email: seller@test.com, Password: password123")
