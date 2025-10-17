@@ -27,6 +27,7 @@ async def seed_data():
     await db.orders.delete_many({})
     await db.reviews.delete_many({})
     await db.chats.delete_many({})
+    await db.banners.delete_many({})
     
     # Create test users
     print("Creating users...")
