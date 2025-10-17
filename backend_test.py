@@ -291,6 +291,112 @@ class APITester:
         self.log_test("Orders - List User Orders", success, status_code, response_data, error)
         return success
 
+    def test_banners(self):
+        """Test banner API endpoint - GET /api/banners"""
+        success, status_code, response_data, error = self.make_request(
+            "GET", "/banners"
+        )
+        
+        # Basic API test
+        self.log_test("Banners - Get All Active Banners", success, status_code, response_data, error)
+        
+        if not success:
+            return False
+        
+        # Detailed validation for banner requirements
+        if not isinstance(response_data, list):
+            print(f"    ❌ Expected list response, got {type(response_data)}")
+            return False
+        
+        # Check banner count (should be 3 as per seeded data)
+        if len(response_data) != 3:
+            print(f"    ❌ Expected 3 banners, got {len(response_data)}")
+            return False
+        
+        print(f"    ✅ Banner count correct: {len(response_data)} banners")
+        
+        # Validate each banner structure
+        required_fields = ['id', 'title', 'subtitle', 'image', 'link_type', 'is_active', 'order']
+        
+        for i, banner in enumerate(response_data):
+            # Check required fields exist
+            for field in required_fields:
+                if field not in banner:
+                    print(f"    ❌ Banner {i+1} missing required field: {field}")
+                    return False
+            
+            # Validate field types and values
+            if not isinstance(banner['id'], str) or not banner['id']:
+                print(f"    ❌ Banner {i+1} invalid id field")
+                return False
+            
+            if not isinstance(banner['title'], str) or not banner['title']:
+                print(f"    ❌ Banner {i+1} invalid title field")
+                return False
+            
+            if not isinstance(banner['subtitle'], str):
+                print(f"    ❌ Banner {i+1} invalid subtitle field")
+                return False
+            
+            if not isinstance(banner['image'], str) or not banner['image']:
+                print(f"    ❌ Banner {i+1} invalid image field")
+                return False
+            
+            if not isinstance(banner['link_type'], str) or not banner['link_type']:
+                print(f"    ❌ Banner {i+1} invalid link_type field")
+                return False
+            
+            if not isinstance(banner['is_active'], bool):
+                print(f"    ❌ Banner {i+1} invalid is_active field")
+                return False
+            
+            if not isinstance(banner['order'], int):
+                print(f"    ❌ Banner {i+1} invalid order field")
+                return False
+            
+            # Check that all banners are active
+            if not banner['is_active']:
+                print(f"    ❌ Banner {i+1} is not active")
+                return False
+        
+        # Validate sorting by order field
+        orders = [banner['order'] for banner in response_data]
+        if orders != sorted(orders):
+            print(f"    ❌ Banners not sorted by order field. Got: {orders}")
+            return False
+        
+        print(f"    ✅ Banners correctly sorted by order: {orders}")
+        
+        # Validate image URLs are properly formatted
+        for i, banner in enumerate(response_data):
+            image_url = banner['image']
+            if not (image_url.startswith('http://') or image_url.startswith('https://')):
+                print(f"    ❌ Banner {i+1} image URL not properly formatted: {image_url}")
+                return False
+        
+        print("    ✅ All image URLs are properly formatted")
+        
+        # Check link_type values are valid
+        valid_link_types = ['category', 'product', 'none', 'external']
+        for i, banner in enumerate(response_data):
+            if banner['link_type'] not in valid_link_types:
+                print(f"    ❌ Banner {i+1} has invalid link_type: {banner['link_type']}")
+                return False
+        
+        print("    ✅ All link_type values are valid")
+        
+        # Validate that banners with link_type="category" have link_id
+        for i, banner in enumerate(response_data):
+            if banner['link_type'] == 'category':
+                if 'link_id' not in banner or not banner['link_id']:
+                    print(f"    ❌ Banner {i+1} with link_type='category' missing link_id")
+                    return False
+        
+        print("    ✅ Category-linked banners have valid link_id")
+        print("    🎉 All banner validations passed!")
+        
+        return True
+
     def run_all_tests(self):
         """Run all API tests"""
         print("=" * 60)
