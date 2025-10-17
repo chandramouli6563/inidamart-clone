@@ -472,6 +472,26 @@ async def send_message(
     
     return {"message": "Message sent"}
 
+# ==================== BANNER ROUTES ====================
+@api_router.get("/banners", response_model=List[Banner])
+async def get_banners():
+    banners = await db.banners.find({"is_active": True}).sort("order", 1).to_list(100)
+    return [Banner(**banner) for banner in banners]
+
+@api_router.post("/banners", response_model=Banner)
+async def create_banner(
+    banner_data: BannerCreate,
+    user_id: str = Depends(get_current_user)
+):
+    # Check if user is admin
+    user_data = await db.users.find_one({"id": user_id})
+    if user_data['role'] != UserRole.ADMIN:
+        raise HTTPException(status_code=403, detail="Only admins can create banners")
+    
+    banner = Banner(**banner_data.dict())
+    await db.banners.insert_one(banner.dict())
+    return banner
+
 # Root route
 @api_router.get("/")
 async def root():
