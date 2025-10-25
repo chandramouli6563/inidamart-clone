@@ -15,3 +15,5 @@ ios/Pods/
 Thumbs.db 
 *.log 
 AppData/ 
+backend/.env 
+frontend/.env 
